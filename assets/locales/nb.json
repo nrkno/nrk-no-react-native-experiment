@@ -1,0 +1,11 @@
+{
+  "tabBar": {
+    "frontpage": "Forsiden",
+    "explore": "Utforsk",
+    "settings": "Innstillinger",
+    "login": "Logg på"
+  },
+  "navigation": {
+    "back": "← Tilbake"
+  }
+}

@@ -1,0 +1,15 @@
+# Ignore folders
+dest
+coverage
+node_modules
+.*
+
+# Ignore extensions
+*.MD
+**/*.yaml
+**/*.yml
+**/*.d.ts
+
+# Ignore specific files
+tsconfig.json
+package-lock.json
