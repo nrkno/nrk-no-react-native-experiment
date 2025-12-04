@@ -6,6 +6,9 @@
     "login": "Logg på"
   },
   "navigation": {
-    "back": "← Tilbake"
+    "back": "←"
+  },
+  "settings": {
+    "darkMode": "Nattmodus"
   }
 }

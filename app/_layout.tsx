@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/navbar/Navbar';
 import { TabIcon } from '@/components/TabIcon';
 import '@/config/i18n';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import { useAuth } from '@/hooks/use-auth';
 import { useFonts } from 'expo-font';
 import { Tabs } from 'expo-router';
@@ -28,42 +29,44 @@ export default function RootLayout() {
     };
 
     return (
-        <View style={styles.container}>
-            <Navbar />
+        <ThemeProvider>
+            <View style={styles.container}>
+                <Navbar />
 
-            <View style={styles.main}>
-                <Tabs
-                    screenOptions={{
-                        tabBarStyle: {
-                            height: 100,
-                        },
-                        headerShown: false,
-                    }}
-                >
-                    <Tabs.Screen
-                        name='(tabs)/frontpage'
-                        options={{
-                            title: t('tabBar.frontpage'),
-                            tabBarIcon: ({ focused }) => <TabIcon name='frontpage' focused={focused} />,
+                <View style={styles.main}>
+                    <Tabs
+                        screenOptions={{
+                            tabBarStyle: {
+                                height: 100,
+                            },
+                            headerShown: false,
                         }}
-                    />
-                    <Tabs.Screen
-                        name='(tabs)/ExploreTab'
-                        options={{
-                            title: t('tabBar.explore'),
-                            tabBarIcon: ({ focused }) => <TabIcon name='explore' focused={focused} />,
-                        }}
-                    />
-                    <Tabs.Screen
-                        name='(tabs)/SettingsTab'
-                        options={{
-                            title: getSettingsTitle(),
-                            tabBarIcon: ({ focused }) => <TabIcon name='settings' focused={focused} />,
-                        }}
-                    />
-                </Tabs>
+                    >
+                        <Tabs.Screen
+                            name='(tabs)/frontpage'
+                            options={{
+                                title: t('tabBar.frontpage'),
+                                tabBarIcon: ({ focused }) => <TabIcon name='frontpage' focused={focused} />,
+                            }}
+                        />
+                        <Tabs.Screen
+                            name='(tabs)/ExploreTab'
+                            options={{
+                                title: t('tabBar.explore'),
+                                tabBarIcon: ({ focused }) => <TabIcon name='explore' focused={focused} />,
+                            }}
+                        />
+                        <Tabs.Screen
+                            name='(tabs)/SettingsTab'
+                            options={{
+                                title: getSettingsTitle(),
+                                tabBarIcon: ({ focused }) => <TabIcon name='settings' focused={focused} />,
+                            }}
+                        />
+                    </Tabs>
+                </View>
             </View>
-        </View>
+        </ThemeProvider>
     );
 }
 
